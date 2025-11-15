@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Português Learner</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fef7ff;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header {
+      background: #ffe6fa;
+      padding: 20px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    h1 { margin: 0; color: #8a4ea3; }
+    h2 { color: #5a3b87; }
+
+    .levels, .games {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      border-radius: 18px;
+      border: 2px solid #f3d4ff;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+      background: #fff7ff;
+    }
+
+    button {
+      background: #d7a4ff;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #c88cff;
+    }
+
+    footer {
+      margin-top: 30px;
+      color: #777;
+      font-size: 14px;
+    }
+  </style>
+
+</head>
+
+<body>
+
+<header>
+  <h1>🇵🇹 Português Learner</h1>
+  <p>Escolhe a idade — e depois o jogo</p>
+</header>
+
+
+<!-- AGE LEVELS -->
+<h2>Escolher Idade</h2>
+
+<div class="levels">
+  <div class="card" onclick="setLevel('7-9')">🧸 7–9 anos</div>
+  <div class="card" onclick="setLevel('10-12')">🎯 10–12 anos</div>
+  <div class="card" onclick="setLevel('13-15')">⚡ 13–15 anos</div>
+  <div class="card" onclick="setLevel('adult')">☕ Adultos iniciantes</div>
+</div>
+
+
+<!-- START BUTTON -->
+<div style="margin: 25px 0;">
+  <button onclick="startLearning()">Começar ➜</button>
+</div>
+
+
+<!-- GAME SECTION -->
+<h2>Jogos Disponíveis</h2>
+
+<div class="games">
+  <div class="card" onclick="openGame('preterito')">
+    ⏳ Pretérito Perfeito<br>
+    <small>“Ontem comi...”</small>
+  </div>
+
+  <div class="card" onclick="openGame('imperativo')">
+    🗣️ Imperativo<br>
+    <small>“Fala mais devagar.”</small>
+  </div>
+
+  <div class="card" onclick="openGame('vocab')">
+    🥐 Vocabulário Café<br>
+    <small>Galão, pastel de nata, sumo…</small>
+  </div>
+
+  <div class="card" onclick="openGame('dialogos')">
+    💬 Mini Diálogos<br>
+    <small>Conversas simples</small>
+  </div>
+</div>
+
+
+<footer>
+  Feito para iniciantes — fácil, rápido e divertido!
+</footer>
+
+
+<script>
+let selectedLevel = null;
+
+// Select age level
+function setLevel(level) {
+  selectedLevel = level;
+  alert("Nível escolhido: " + level);
+}
+
+// Start learning
+function startLearning() {
+  if (!selectedLevel) {
+    alert("Escolhe uma idade primeiro!");
+    return;
+  }
+  alert("Vamos começar! Idade: " + selectedLevel);
+}
+
+// Open games (replace with your real pages!)
+function openGame(type) {
+  switch (type) {
+    case "preterito":
+      window.location.href = "preterito.html";
+      break;
+    case "imperativo":
+      window.location.href = "imperativo.html";
+      break;
+    case "vocab":
+      window.location.href = "vocab.html";
+      break;
+    case "dialogos":
+      window.location.href = "dialogos.html";
+      break;
+  }
+}
+</script>
+
+</body>
+</html>
